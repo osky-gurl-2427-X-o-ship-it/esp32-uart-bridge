@@ -45,8 +45,8 @@ Advertised name: `ESP32_BRIDGE`. No pairing required.
 | TX (device → client) | `0003` | Notify | Bytes from the USB serial port |
 | Control lines | `0004` | Write / Read | DTR/RTS bitmask (1 B) or timed batch (2–64 B) |
 | Line coding | `0005` | Write / Read | USB CDC layout, 7 B: baud (LE u32), stop, parity, data bits |
-| Serial state | `0006` | Notify / Read | USB serial state bitmap (2 B LE) |
-| Device info | `0007` | Notify / Read | Downstream USB VID/PID + present flag (5 B) |
+| Serial state | `0006` | Notify / Write|Read | USB serial state bitmap (2 B LE) |
+| Device info | `0007` | Notify / Write |Read | Downstream USB VID/PID + present flag (5 B) |
 
 `0002`/`0003` are plain NUS; the `0004`–`0007` extensions are ignored by
 generic NUS apps. `0007` carries the attached USB device's identity
